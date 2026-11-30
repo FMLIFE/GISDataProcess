@@ -1,0 +1,39 @@
+# 本地配置文件模板（请复制为 config.yaml 后填入本机真实路径）
+# 注意：config.yaml 已加入 .gitignore，不会提交到 Git 仓库
+
+defaults:
+  parallel_processing_factor: "80%"
+  overwrite_output: true
+  add_outputs_to_map: false
+  scratch_gdb_name: "scratch.gdb"
+
+projects:
+  csjc2026:
+    admin_gdb: "D:/Data/CSJC2026/22行政区划.gdb"
+    source_city_gdb: "D:/Data/CSJC2026/510100成都市_CSJC2026.gdb"
+    source_county_dir: "D:/Data/CSJC2026/需合库数据"
+    monitor_gdb: "D:/Data/CSJC2026/新增监测范围.gdb"
+    output_dir: "D:/Output/CSJC2026"
+
+  national_monitoring:
+    workspace_gdb: "D:/Data/国空监测/监测数据.gdb"
+    admin_fc: "行政区划24"
+    output_dir: "D:/Output/国空监测"
+    summary_excel: "D:/Output/国空监测/指标计算结果汇总.xlsx"
+
+  real_estate:
+    source_dir: "D:/Data/不动产数据处理/源库"
+    result_dir: "D:/Output/不动产数据处理/结果"
+    zd_gd_gdb: "D:/Data/不动产数据处理/征地供地.gdb"
+    limit_gdb_count: null
+
+  cadastral_qc:
+    survey_gdb: "D:/Data/地籍质检/调查库数据.gdb"
+    registered_gdb: "D:/Data/地籍质检/已调查已登记数据.gdb"
+    admin_gdb: "D:/Data/地籍质检/行政区.gdb"
+    output_dir: "D:/Output/地籍质检"
+
+  common_io:
+    input_gdb: "D:/Data/通用处理/输入数据.gdb"
+    output_dir: "D:/Output/通用处理"
+    target_wkid: 4523

@@ -1,0 +1,4 @@
+# arcpy 由 ArcGIS Pro 自带的 arcgispro-py3 环境提供，无需通过 pip 安装
+pandas
+openpyxl
+PyYAML

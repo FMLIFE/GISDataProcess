@@ -34,3 +34,14 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Local config & scratch workspace
+config.yaml
+config.local.yaml
+scratch/*
+!scratch/README.md
+
+# Packaging & build artifacts
+build/
+dist/
+

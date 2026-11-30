@@ -8,6 +8,10 @@
 
 ```text
 GISDataProcess/
+├── gisproj/                       # 公共可复用核心库（配置加载、日志报告、ArcPy 环境守卫）
+├── templates/                     # 新建任务标准 Notebook 模板（含名片注释与安全护栏）
+├── tests/                         # 基础底座单元测试
+├── scratch/                       # 临时实验区（仅保留 README.md，其余内容已被 .gitignore 忽略）
 ├── 01_国土空间监测指标/          # 26 个文件：国空监测指标计算框架、公共服务覆盖率、密度与缓冲区统计
 ├── 02_GDB建库合并与拆分/          # 16 个文件：CSJC2026 拆合裁剪、整库合并、跨年度变化检测
 ├── 03_地籍与不动产数据处理/       # 25 个文件：不动产分类重叠、生命周期打标、质检与汇总
@@ -16,15 +20,24 @@ GISDataProcess/
 ├── 06_专项工具_CAD与栅格矢量转换/ # 4 个文件：DWG 文件按坐标归类、Excel 转矢量面、湖体栅格分区统计
 ├── docs/                          # 设计文档（整合设计与迁移方案）
 ├── backup/                        # 本地全量备份（已通过 .gitignore 忽略，不入库）
-├── .gitignore                     # Git 忽略规则（backup/、.ipynb_checkpoints/、*.gdb 等）
+├── pyproject.toml                 # gisproj 本地可编辑安装配置
+├── requirements.txt               # 第三方依赖列表（pandas / openpyxl / PyYAML）
+├── config.example.yaml            # 脱敏路径配置模板（本地复制为 config.yaml 使用）
+├── .gitignore                     # Git 忽略规则（backup/、config.yaml、scratch/、*.gdb 等）
 └── README.md                      # 本功能总索引
 ```
 
 ## 使用方式
 
-1. **ArcGIS Pro 中直接调用**：在 Catalog 窗格将本仓库根目录添加到 **Favorites（收藏夹）**，在任意工程中打开对应子目录下的 `.ipynb` 即可运行（无需再向各工程拷贝脚本）。
-2. **VS Code / Jupyter 运行**：将 Python 解释器切换为 ArcGIS Pro 环境（`arcgispro-py3`）即可执行绝大多数不依赖当前地图窗口的脚本。
-3. **配对脚本路径说明**：所有引用同级 `.py` 模块的 Notebook（共 5 组）已改用**相对当前目录**加载；在对应子目录内直接打开 Notebook 即可正常 `import` 同目录 `.py` 文件，运行前请根据实际项目修改数据输入/输出路径参数。
+1. **一次性安装公共底座包 `gisproj`（推荐）**：在 ArcGIS Pro 自带的 `arcgispro-py3` 环境中执行一次可编辑安装（本地离线、无需管理员权限），之后在任意工程或任意子目录均可直接 `import gisproj`：
+   ```powershell
+   & "C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe" -m pip install --user --no-build-isolation --no-deps -e .
+   ```
+2. **本地路径配置**：将 [config.example.yaml](config.example.yaml) 复制为 `config.yaml` 并填入本机真实路径（`config.yaml` 已被 `.gitignore` 忽略，不会泄露个人路径）。
+3. **新需求起步**：复制 [templates/新任务模板.ipynb](templates/新任务模板.ipynb) 开始新脚本；临时实验统一放在 [scratch/](scratch/README.md)。
+4. **ArcGIS Pro 中直接调用**：在 Catalog 窗格将本仓库根目录添加到 **Favorites（收藏夹）**，在任意工程中打开对应子目录下的 `.ipynb` 即可运行（无需再向各工程拷贝脚本）。
+5. **VS Code / Jupyter 运行**：将 Python 解释器切换为 ArcGIS Pro 环境（`arcgispro-py3`）即可执行绝大多数不依赖当前地图窗口的脚本。
+6. **配对脚本路径说明**：所有引用同级 `.py` 模块的 Notebook（共 5 组）已改用**相对当前目录**加载；在对应子目录内直接打开 Notebook 即可正常 `import` 同目录 `.py` 文件，运行前请根据实际项目修改数据输入/输出路径参数。
 
 ---
 
