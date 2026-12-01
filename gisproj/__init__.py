@@ -19,6 +19,7 @@ from .gdb_env import (
     walk_feature_classes,
     workspace_guard,
 )
+from .geometry_attrs import calc_geodesic_area, calc_geodesic_length
 from .logutil import RunLogger, RunReport
 
 __version__ = "0.1.0"
@@ -42,4 +43,6 @@ __all__ = [
     "get_feature_count",
     "sr_equal",
     "cleanup_scratch_gdb",
+    "calc_geodesic_area",
+    "calc_geodesic_length",
 ]

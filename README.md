@@ -8,7 +8,7 @@
 
 ```text
 GISDataProcess/
-├── gisproj/                       # 公共可复用核心库（配置加载、日志报告、ArcPy 环境守卫）
+├── gisproj/                       # 公共可复用核心库（配置加载、日志报告、ArcPy 环境守卫、几何属性）
 ├── templates/                     # 新建任务标准 Notebook 模板（含名片注释与安全护栏）
 ├── tests/                         # 基础底座单元测试
 ├── scratch/                       # 临时实验区（仅保留 README.md，其余内容已被 .gitignore 忽略）
@@ -29,9 +29,12 @@ GISDataProcess/
 
 ## 使用方式
 
-1. **一次性安装公共底座包 `gisproj`（推荐）**：在 ArcGIS Pro 自带的 `arcgispro-py3` 环境中执行一次可编辑安装（本地离线、无需管理员权限），之后在任意工程或任意子目录均可直接 `import gisproj`：
+1. **一次性注册公共底座包 `gisproj`（推荐）**：在 ArcGIS Pro 中克隆一个工作环境（例如 `arcgispro-py3-clone`）并设为 Active，然后在克隆环境的 `Lib\site-packages` 下写入一行 `gisproj.pth`（或在 VS Code 中使用 `pip install --no-build-isolation --no-deps -e .`），之后无论在哪个 Pro 工程中都可以直接 `import gisproj`：
    ```powershell
-   & "C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe" -m pip install --user --no-build-isolation --no-deps -e .
+   # 方式 A：向克隆环境写入 .pth 引导文件（推荐，不依赖 setuptools）
+   Set-Content -Path "$env:LOCALAPPDATA\ESRI\conda\envs\arcgispro-py3-clone\Lib\site-packages\gisproj.pth" -Value "d:\Project\GitHub\GISDataProcess" -Encoding ASCII
+   # 方式 B：或使用 pip 可编辑安装到克隆环境
+   & "$env:LOCALAPPDATA\ESRI\conda\envs\arcgispro-py3-clone\python.exe" -m pip install --no-build-isolation --no-deps -e .
    ```
 2. **本地路径配置**：将 [config.example.yaml](config.example.yaml) 复制为 `config.yaml` 并填入本机真实路径（`config.yaml` 已被 `.gitignore` 忽略，不会泄露个人路径）。
 3. **新需求起步**：复制 [templates/新任务模板.ipynb](templates/新任务模板.ipynb) 开始新脚本；临时实验统一放在 [scratch/](scratch/README.md)。
@@ -142,8 +145,8 @@ GISDataProcess/
 | 脚本文件 | 类型 | 功能说明 | 关联 / 备注 |
 | :--- | :--- | :--- | :--- |
 | [addfieldandvalue.ipynb](04_通用GIS几何与属性工具/addfieldandvalue.ipynb) | Notebook | 批量为 FileGDB 所有要素类添加 `XZQ`（库名）和 `LayerType`（图层名）文本字段并赋值 | 含要素数据集遍历 |
-| [计算椭球面积.ipynb](04_通用GIS几何与属性工具/计算椭球面积.ipynb) | Notebook | 批量计算 FileGDB 内所有面要素类的椭球面积并换算为亩 | 通用几何属性计算 |
-| [计算椭球长度.ipynb](04_通用GIS几何与属性工具/计算椭球长度.ipynb) | Notebook | 批量计算 FileGDB 内线要素类的椭球长度（内部沿用了同一脚本结构） | 通用几何属性计算 |
+| [计算椭球面积.ipynb](04_通用GIS几何与属性工具/计算椭球面积.ipynb) | Notebook（薄壳） | 批量计算 FileGDB 内所有面要素类的椭球面积（默认亩，统一系数 `0.0015`） | **已迁入 `gisproj.geometry_attrs.calc_geodesic_area`** |
+| [计算椭球长度.ipynb](04_通用GIS几何与属性工具/计算椭球长度.ipynb) | Notebook（薄壳） | 批量计算 FileGDB 内线要素类的椭球长度（自动跳过空图层） | **已迁入 `gisproj.geometry_attrs.calc_geodesic_length`** |
 | [批量坐标系转换.ipynb](04_通用GIS几何与属性工具/批量坐标系转换.ipynb) | Notebook | 批量将源 GDB 内的要素类投影转换到目标 WKID（如 `4523`）并输出到新 GDB | 坐标系统一工具 |
 | [批量转点.ipynb](04_通用GIS几何与属性工具/批量转点.ipynb) | Notebook | 调用自定义工具箱 `BatchFeatureToPoint` 将多个面要素批量转为点要素 | 依赖外部 `.atbx` 工具箱 |
 
